@@ -1,385 +1,1922 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مجموعة الأصدقاء السبعة - تانية بكالوريا | تطوير يوسف جميل</title>
-    <meta name="description" content="موقع مجموعة الأصدقاء السبعة - يوسف، جزار، أنس، إبراهيم، مصطفى، أحمد، عمرو - تانية بكالوريا - الموقع يفتح مع بداية البكالوريا">
-    <meta name="author" content="تطوير يوسف جميل">
-    <meta name="theme-color" content="#1a1a2e">
-    <style>
-        :root {
-            --bg-primary: #0f0f1a;
-            --bg-secondary: #1a1a2e;
-            --bg-tertiary: #16213e;
-            --bg-card: #1e1e36;
-            --bg-card-hover: #252545;
-            --text-primary: #e8e8f0;
-            --text-secondary: #b0b0c8;
-            --text-muted: #8888a8;
-            --accent-gold: #f0c060;
-            --accent-blue: #5b9cf5;
-            --accent-green: #4ecb71;
-            --accent-red: #f0606a;
-            --accent-purple: #9b6dff;
-            --accent-cyan: #5cd6d6;
-            --accent-orange: #f09050;
-            --accent-pink: #f070a8;
-            --border-color: #2a2a45;
-            --border-light: #353555;
-            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
-            --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
-            --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
-            --shadow-glow-gold: 0 0 20px rgba(240,192,96,0.3);
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-            --radius-xl: 28px;
-            --transition-fast: 0.2s;
-            --transition-smooth: 0.35s;
-            --font-main: 'Segoe UI', 'Tajawal', 'Cairo', system-ui, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مصر عبر التاريخ | بص يسطا هقولك حكاية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papyrus:#f4e4c1;
+  --papyrus-dark:#e8d5a8;
+  --gold:#c9a227;
+  --gold-bright:#f0c419;
+  --gold-deep:#8b6914;
+  --brown:#3b2412;
+  --brown-light:#5a3a1e;
+  --terracotta:#b5651d;
+  --nile:#1e6091;
+  --nile-deep:#0d3b5c;
+  --sand:#d9c08a;
+  --shadow:rgba(59,36,18,.25);
+  --glass:rgba(244,228,193,.85);
+  --fun:#ff6b35;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--brown);
+  color:var(--brown);
+  overflow-x:hidden;
+  line-height:1.9;
+}
+h1,h2,h3,h4,.amiri{font-family:'Amiri',serif}
 
-        * { margin:0; padding:0; box-sizing:border-box; }
-        html { font-size:16px; scroll-behavior:smooth; }
-        body {
-            font-family: var(--font-main);
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            min-height:100vh;
-            overflow-x:hidden;
-            line-height:1.7;
-            -webkit-font-smoothing:antialiased;
-            background-image: radial-gradient(ellipse at 20% 20%, rgba(91,156,245,0.04) 0%, transparent 60%),
-                              radial-gradient(ellipse at 80% 60%, rgba(240,192,96,0.04) 0%, transparent 60%),
-                              radial-gradient(ellipse at 50% 90%, rgba(155,109,255,0.03) 0%, transparent 60%);
-            background-attachment: fixed;
-        }
+.papyrus-bg{
+  background:
+    radial-gradient(circle at 20% 30%, rgba(201,162,39,.15), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(181,101,29,.12), transparent 40%),
+    linear-gradient(135deg, var(--papyrus) 0%, var(--papyrus-dark) 100%);
+  position:relative;
+}
+.papyrus-bg::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(139,105,20,.05) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(139,105,20,.04) 0 1px, transparent 1px 6px);
+  pointer-events:none;
+}
 
-        /* LOCK SCREEN */
-        .lock-screen {
-            position: fixed;
-            top:0; left:0; width:100%; height:100%;
-            background: var(--bg-primary);
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            text-align: center;
-            padding: 20px;
-            background-image: radial-gradient(circle at 30% 40%, rgba(240,192,96,0.08) 0%, transparent 50%),
-                              radial-gradient(circle at 70% 60%, rgba(91,156,245,0.08) 0%, transparent 50%);
-        }
-        .lock-content {
-            max-width: 700px;
-            animation: fadeSlideUp 0.8s ease-out;
-        }
-        @keyframes fadeSlideUp {
-            from { opacity:0; transform: translateY(40px); }
-            to { opacity:1; transform: translateY(0); }
-        }
-        .lock-icon {
-            font-size: 5rem;
-            margin-bottom: 20px;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0%,100% { transform: scale(1); opacity:1; }
-            50% { transform: scale(1.1); opacity:0.9; }
-        }
-        .lock-title {
-            font-size: 2.5rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, #f0c060, #e0a830);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 10px;
-        }
-        .lock-subtitle {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            margin-bottom: 30px;
-        }
-        .countdown-big {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin: 30px 0;
-        }
-        .cd-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 20px 15px;
-            min-width: 80px;
-            backdrop-filter: blur(10px);
-            box-shadow: var(--shadow-md);
-        }
-        .cd-value {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: var(--accent-gold);
-            line-height: 1;
-        }
-        .cd-label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 8px;
-        }
-        .lock-message {
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin: 20px 0;
-            font-style: italic;
-            border-right: 3px solid var(--accent-gold);
-            padding-right: 15px;
-        }
-        .surprise-note {
-            color: var(--accent-gold);
-            font-weight: 700;
-            margin-top: 10px;
-            animation: glow 2s infinite alternate;
-        }
-        @keyframes glow {
-            from { text-shadow: 0 0 5px rgba(240,192,96,0.4); }
-            to { text-shadow: 0 0 20px rgba(240,192,96,0.9); }
-        }
-        .dev-signature {
-            margin-top: 30px;
-            font-size: 0.85rem;
-            color: var(--accent-gold);
-            font-weight: 700;
-        }
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201,162,39,.3), transparent 60%),
+    linear-gradient(180deg, #1a0f06 0%, #2c1810 50%, #3b2412 100%);
+  padding:2rem;
+}
+.hero::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:150px;
+  background:linear-gradient(180deg, transparent, var(--papyrus));
+}
+.hieroglyphs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hieroglyph{
+  position:absolute;
+  font-family:'Amiri',serif;
+  font-size:3rem;
+  color:rgba(201,162,39,.25);
+  animation:floatGlyph linear infinite;
+  user-select:none;
+}
+@keyframes floatGlyph{
+  0%{transform:translateY(110vh) rotate(0deg);opacity:0}
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{transform:translateY(-20vh) rotate(360deg);opacity:0}
+}
+.hero-content{
+  position:relative;z-index:5;text-align:center;max-width:1000px;
+  animation:fadeUp 1.5s ease-out;
+}
+.hero h1{
+  font-size:clamp(2.5rem,7vw,5.5rem);
+  color:var(--gold-bright);
+  text-shadow:0 0 30px rgba(240,196,25,.6), 0 4px 0 var(--gold-deep);
+  margin-bottom:1rem;
+  letter-spacing:2px;
+}
+.hero .subtitle{
+  font-size:clamp(1.1rem,2.5vw,1.5rem);
+  color:var(--sand);
+  margin-bottom:2rem;
+  font-weight:300;
+}
+.hero .cartouche{
+  display:inline-block;
+  border:4px double var(--gold);
+  border-radius:50px;
+  padding:1rem 2.5rem;
+  background:rgba(0,0,0,.3);
+  color:var(--gold-bright);
+  font-family:'Amiri',serif;
+  font-size:1.3rem;
+  margin-bottom:2rem;
+  box-shadow:0 0 40px rgba(201,162,39,.4) inset;
+}
+.scroll-hint{
+  position:absolute;bottom:180px;left:50%;transform:translateX(-50%);
+  color:var(--gold);font-size:2rem;z-index:6;
+  animation:bounce 2s infinite;
+}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-15px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 
-        /* MAIN APP (hidden until unlock) */
-        #mainApp {
-            display: none;
-        }
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(26,15,6,.95);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--gold);
+  padding:.6rem 1rem;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);
+}
+.nav-inner{
+  max-width:1400px;margin:0 auto;
+  display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;
+}
+.nav a{
+  color:var(--sand);text-decoration:none;
+  padding:.4rem .9rem;border-radius:8px;
+  font-size:.85rem;font-weight:600;
+  transition:all .3s;
+  border:1px solid transparent;
+  cursor:pointer;
+}
+.nav a:hover,.nav a.active{
+  background:var(--gold);color:var(--brown);
+  border-color:var(--gold-bright);
+  transform:translateY(-2px);
+}
 
-        .sidebar { width:280px; min-width:280px; background:var(--bg-secondary); border-left:1px solid var(--border-color); position:fixed; top:0; right:0; height:100vh; z-index:100; transition:transform 0.35s; box-shadow:var(--shadow-lg); overflow-y:auto; }
-        .sidebar-header { padding:24px 20px; text-align:center; border-bottom:1px solid var(--border-color); background:linear-gradient(135deg,#1a1a2e,#16213e); }
-        .sidebar-logo { font-size:1.6rem; font-weight:900; background:linear-gradient(135deg,#f0c060,#e0a830); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-        .sidebar-subtitle { font-size:0.75rem; color:var(--text-muted); }
-        .sidebar-nav { padding:12px 10px; display:flex; flex-direction:column; gap:4px; }
-        .nav-item { display:flex; align-items:center; gap:12px; padding:13px 16px; border-radius:12px; cursor:pointer; transition:0.2s; color:var(--text-secondary); font-weight:500; border:1px solid transparent; }
-        .nav-item:hover { background:var(--bg-card-hover); color:var(--text-primary); border-color:var(--border-light); transform:translateX(-4px); }
-        .nav-item.active { background:var(--bg-tertiary); color:var(--accent-gold); border-color:var(--accent-gold); box-shadow:0 0 20px rgba(240,192,96,0.3); }
-        .nav-icon { font-size:1.3rem; width:28px; text-align:center; }
-        .main-content { flex:1; margin-right:280px; }
-        .topbar { height:64px; background:rgba(30,30,54,0.75); backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:space-between; padding:0 24px; position:sticky; top:0; z-index:50; }
-        .page { display:none; padding:24px; animation: fadeSlideIn 0.4s; }
-        .page.active-page { display:block; }
-        @keyframes fadeSlideIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.section{padding:5rem 1.5rem;position:relative}
+.container{max-width:1200px;margin:0 auto;position:relative;z-index:2}
 
-        .hero-section { background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460); border-radius:28px; padding:40px 36px; margin-bottom:28px; border:1px solid var(--border-color); box-shadow:var(--shadow-lg); }
-        .hero-title { font-size:2.2rem; font-weight:900; background:linear-gradient(135deg,#f0c060,#e0a830); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-        .cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
-        .card { background:linear-gradient(145deg,#1e1e36,#1a1a30); border:1px solid var(--border-color); border-radius:20px; padding:24px; cursor:pointer; transition:0.35s; }
-        .card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
-        .card-avatar { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:#fff; }
-        .timetable { width:100%; border-collapse:collapse; background:var(--bg-secondary); border-radius:20px; overflow:hidden; }
-        .timetable th { background:var(--bg-tertiary); padding:14px; color:var(--accent-gold); }
-        .timetable td { padding:14px; text-align:center; border-bottom:1px solid var(--border-color); }
-        .lesson-cell { display:inline-block; padding:6px 14px; border-radius:20px; font-weight:600; }
-        .lesson-math{background:rgba(91,156,245,0.2);color:#5b9cf5;} .lesson-physics{background:rgba(240,192,96,0.2);color:#f0c060;}
-        .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
-        .gallery-item { border-radius:20px; overflow:hidden; cursor:pointer; aspect-ratio:1; border:2px solid var(--border-color); transition:0.35s; background:var(--bg-tertiary); display:flex; align-items:center; justify-content:center; font-size:3rem; }
-        .gallery-item:hover { transform:scale(1.04); border-color:var(--accent-gold); }
-        .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:200; display:flex; align-items:center; justify-content:center; }
-        .modal-content { background:var(--bg-secondary); border-radius:28px; padding:32px; max-width:700px; width:90%; }
-        @media(max-width:1024px){ .sidebar{transform:translateX(100%);} .main-content{margin-right:0;} }
-    </style>
+.section-title{
+  font-size:clamp(1.8rem,4vw,3rem);
+  color:var(--brown);
+  text-align:center;
+  margin-bottom:.5rem;
+  position:relative;
+  display:inline-block;
+  padding-bottom:1rem;
+}
+.section-title::after{
+  content:'';
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:120px;height:4px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius:2px;
+}
+.title-wrap{text-align:center;margin-bottom:3rem}
+.section-subtitle{
+  text-align:center;color:var(--brown-light);
+  font-size:1.05rem;max-width:700px;margin:1rem auto 0;
+}
+
+.grid{display:grid;gap:1.5rem}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+.card{
+  background:rgba(255,255,255,.55);
+  border:2px solid rgba(139,105,20,.3);
+  border-radius:16px;
+  padding:1.8rem;
+  position:relative;
+  overflow:hidden;
+  transition:all .5s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 6px 20px var(--shadow);
+}
+.card::before{
+  content:'';
+  position:absolute;top:0;right:0;left:0;height:5px;
+  background:linear-gradient(90deg, var(--gold), var(--terracotta), var(--gold));
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .5s;
+}
+.card:hover::before{transform:scaleX(1)}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 16px 40px rgba(139,105,20,.35);
+  border-color:var(--gold);
+}
+.card h3{
+  color:var(--brown);
+  font-size:1.5rem;
+  margin-bottom:1rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+.card-icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:48px;height:48px;
+  background:linear-gradient(135deg, var(--gold), var(--terracotta));
+  border-radius:12px;
+  font-size:1.5rem;
+  box-shadow:0 4px 12px rgba(201,162,39,.5);
+  flex-shrink:0;
+}
+.card p,.card li{color:var(--brown-light);font-size:1rem}
+.card ul{padding-right:1.3rem;margin-top:.5rem}
+.card li{margin-bottom:.5rem}
+
+.definition{
+  background:linear-gradient(135deg, rgba(30,96,145,.12), rgba(30,96,145,.05));
+  border-right:6px solid var(--nile);
+  border-radius:12px;
+  padding:1.5rem;
+  margin:1rem 0;
+  position:relative;
+}
+.definition::before{
+  content:'📜';
+  position:absolute;top:-15px;right:15px;
+  font-size:1.8rem;
+  background:var(--papyrus);
+  padding:0 .5rem;
+}
+.definition strong{color:var(--nile-deep);font-size:1.1rem}
+
+.tip{
+  background:linear-gradient(135deg, rgba(201,162,39,.15), rgba(181,101,29,.1));
+  border:2px dashed var(--gold);
+  border-radius:12px;
+  padding:1.2rem 1.5rem;
+  margin:1rem 0;
+  position:relative;
+}
+.tip::before{
+  content:'🔑 تكنيك الحفظ يا معلم';
+  display:inline-block;
+  background:var(--gold);
+  color:var(--brown);
+  font-weight:700;
+  padding:.2rem .8rem;
+  border-radius:20px;
+  font-size:.8rem;
+  margin-bottom:.6rem;
+}
+.tip code{
+  background:var(--brown);
+  color:var(--gold-bright);
+  padding:.3rem .7rem;
+  border-radius:6px;
+  font-family:'Cairo',sans-serif;
+  font-weight:700;
+  font-size:1.05rem;
+  letter-spacing:2px;
+}
+
+/* ========== الحوارات ========== */
+.dialogue{
+  display:flex;gap:1rem;margin:1.5rem 0;
+  align-items:flex-start;
+  opacity:0;transform:translateX(30px);
+  transition:all .8s;
+}
+.dialogue.visible{opacity:1;transform:translateX(0)}
+.dialogue.left{flex-direction:row-reverse}
+.avatar{
+  width:60px;height:60px;flex-shrink:0;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;
+  border:3px solid var(--gold);
+  box-shadow:0 4px 12px var(--shadow);
+}
+.avatar.pharaoh{background:linear-gradient(135deg, #d4af37, #8b6914)}
+.avatar.student{background:linear-gradient(135deg, #5ba3d0, #1e6091)}
+.bubble{
+  background:rgba(255,255,255,.7);
+  border-radius:16px;
+  padding:1rem 1.3rem;
+  position:relative;
+  flex:1;
+  border:1px solid rgba(139,105,20,.25);
+  box-shadow:0 4px 12px var(--shadow);
+}
+.bubble .name{font-weight:700;color:var(--terracotta);font-size:.9rem;margin-bottom:.3rem}
+
+/* ========== الخط الزمني ========== */
+.timeline{position:relative;padding:2rem 0;margin:2rem 0}
+.timeline::before{
+  content:'';
+  position:absolute;right:50%;top:0;bottom:0;
+  width:4px;
+  background:linear-gradient(180deg, var(--gold), var(--terracotta), var(--gold));
+  transform:translateX(50%);
+  border-radius:2px;
+}
+.tl-item{
+  position:relative;
+  width:50%;
+  padding:1rem 2rem;
+  opacity:0;transform:translateY(30px);
+  transition:all .8s;
+}
+.tl-item.visible{opacity:1;transform:translateY(0)}
+.tl-item:nth-child(odd){margin-right:0;text-align:left}
+.tl-item:nth-child(even){margin-right:50%;text-align:right}
+.tl-item::after{
+  content:'';
+  position:absolute;top:1.5rem;
+  width:18px;height:18px;
+  background:var(--gold);
+  border:3px solid var(--brown);
+  border-radius:50%;
+  box-shadow:0 0 15px var(--gold-bright);
+}
+.tl-item:nth-child(odd)::after{right:-9px}
+.tl-item:nth-child(even)::after{right:-9px}
+.tl-card{
+  background:rgba(255,255,255,.75);
+  border-radius:12px;
+  padding:1rem 1.2rem;
+  border-right:4px solid var(--gold);
+  box-shadow:0 4px 12px var(--shadow);
+}
+.tl-card h4{color:var(--terracotta);font-size:1.15rem;margin-bottom:.3rem}
+
+.stat-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1rem;margin:2rem 0;
+}
+.stat{
+  background:linear-gradient(135deg, var(--brown), var(--brown-light));
+  color:var(--gold-bright);
+  padding:1.5rem;
+  border-radius:14px;
+  text-align:center;
+  border:2px solid var(--gold);
+  box-shadow:0 6px 20px rgba(0,0,0,.3);
+  transition:transform .3s;
+}
+.stat:hover{transform:scale(1.05) rotate(-1deg)}
+.stat .num{font-family:'Amiri',serif;font-size:2.5rem;font-weight:900;line-height:1;margin-bottom:.5rem}
+.stat .label{font-size:.9rem;color:var(--sand)}
+
+.table-wrap{overflow-x:auto;border-radius:14px;box-shadow:0 6px 20px var(--shadow)}
+table{
+  width:100%;border-collapse:collapse;
+  background:rgba(255,255,255,.6);
+  border-radius:14px;overflow:hidden;
+}
+th{
+  background:linear-gradient(135deg, var(--brown), var(--brown-light));
+  color:var(--gold-bright);
+  padding:1rem;
+  font-weight:700;
+  text-align:right;
+}
+td{
+  padding:.9rem 1rem;
+  border-bottom:1px solid rgba(139,105,20,.2);
+  color:var(--brown-light);
+}
+tr:hover td{background:rgba(201,162,39,.1)}
+
+/* ========== صندوق النكتة ========== */
+.joke-box{
+  background:linear-gradient(135deg, rgba(255,107,53,.15), rgba(255,107,53,.05));
+  border:2px dashed var(--fun);
+  border-radius:14px;
+  padding:1.2rem 1.5rem;
+  margin:1.5rem 0;
+  position:relative;
+  animation:jokeWiggle 3s infinite;
+}
+@keyframes jokeWiggle{
+  0%,100%{transform:rotate(0deg)}
+  25%{transform:rotate(-.5deg)}
+  75%{transform:rotate(.5deg)}
+}
+.joke-box::before{
+  content:'😂 هزار وكده';
+  display:inline-block;
+  background:var(--fun);
+  color:#fff;
+  font-weight:700;
+  padding:.2rem .8rem;
+  border-radius:20px;
+  font-size:.8rem;
+  margin-bottom:.6rem;
+}
+.joke-box p{color:var(--brown);font-weight:600}
+
+/* ========== قسم الامتحان ========== */
+.exam-section{
+  background:linear-gradient(180deg, #1a0f06, #2c1810, #1a0f06);
+  color:var(--sand);
+  padding:5rem 1.5rem;
+}
+.exam-section .section-title{color:var(--gold-bright)}
+.exam-section .section-subtitle{color:var(--sand)}
+
+.exam-header{
+  display:flex;flex-wrap:wrap;gap:1rem;
+  justify-content:space-between;align-items:center;
+  background:rgba(0,0,0,.4);
+  border:2px solid var(--gold);
+  border-radius:16px;
+  padding:1.2rem 1.5rem;
+  margin-bottom:2rem;
+  position:sticky;top:70px;z-index:50;
+  backdrop-filter:blur(10px);
+}
+.timer{
+  display:flex;align-items:center;gap:.7rem;
+  font-family:'Amiri',serif;
+  font-size:1.5rem;
+  color:var(--gold-bright);
+  font-weight:700;
+}
+.timer.warning{color:#ff5757;animation:pulseWarn 1s infinite}
+@keyframes pulseWarn{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.timer-icon{font-size:1.8rem}
+
+.progress-wrap{
+  flex:1;min-width:200px;
+  background:rgba(255,255,255,.1);
+  border-radius:20px;height:14px;overflow:hidden;
+  border:1px solid var(--gold);
+}
+.progress-bar{
+  height:100%;
+  background:linear-gradient(90deg, var(--terracotta), var(--gold-bright));
+  border-radius:20px;
+  transition:width .5s;
+  width:0%;
+}
+.exam-info{font-size:.95rem;color:var(--sand)}
+.exam-info strong{color:var(--gold-bright)}
+
+.q-nav{
+  display:flex;flex-wrap:wrap;gap:.4rem;
+  background:rgba(0,0,0,.3);
+  border-radius:12px;
+  padding:.8rem;
+  margin-bottom:2rem;
+  justify-content:center;
+}
+.q-nav button{
+  width:38px;height:38px;
+  border-radius:8px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--sand);
+  font-weight:700;
+  cursor:pointer;
+  transition:all .2s;
+  font-family:'Cairo',sans-serif;
+}
+.q-nav button:hover{background:rgba(201,162,39,.2)}
+.q-nav button.answered{background:var(--terracotta);color:#fff;border-color:var(--terracotta)}
+.q-nav button.current{background:var(--gold-bright);color:var(--brown);border-color:var(--gold-bright);transform:scale(1.1)}
+
+.question-card{
+  background:rgba(244,228,193,.96);
+  color:var(--brown);
+  border-radius:20px;
+  padding:2rem;
+  border:3px double var(--gold);
+  box-shadow:0 10px 40px rgba(0,0,0,.5);
+  animation:slideIn .5s;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.q-number{
+  display:inline-block;
+  background:var(--brown);
+  color:var(--gold-bright);
+  padding:.3rem 1rem;
+  border-radius:20px;
+  font-weight:700;
+  margin-bottom:1rem;
+  font-size:.9rem;
+}
+.q-text{
+  font-family:'Amiri',serif;
+  font-size:1.35rem;
+  color:var(--brown);
+  margin-bottom:1.5rem;
+  line-height:1.7;
+  font-weight:700;
+}
+.options{display:flex;flex-direction:column;gap:.8rem}
+.option{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;
+  background:rgba(255,255,255,.6);
+  border:2px solid rgba(139,105,20,.25);
+  border-radius:12px;
+  cursor:pointer;
+  transition:all .3s;
+  font-size:1.05rem;
+}
+.option:hover{
+  background:rgba(201,162,39,.2);
+  border-color:var(--gold);
+  transform:translateX(-5px);
+}
+.option.selected{
+  background:linear-gradient(135deg, rgba(201,162,39,.35), rgba(181,101,29,.25));
+  border-color:var(--gold-deep);
+  box-shadow:0 4px 15px rgba(201,162,39,.4);
+}
+.option-key{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;flex-shrink:0;
+  background:var(--brown);
+  color:var(--gold-bright);
+  border-radius:50%;
+  font-weight:700;
+  font-family:'Amiri',serif;
+  font-size:1.2rem;
+}
+.option.selected .option-key{background:var(--gold-deep);color:#fff}
+
+.exam-controls{
+  display:flex;flex-wrap:wrap;gap:1rem;
+  justify-content:space-between;
+  margin-top:2rem;
+}
+.btn{
+  padding:.9rem 2rem;
+  border:none;border-radius:12px;
+  font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:1rem;
+  cursor:pointer;
+  transition:all .3s;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary{
+  background:linear-gradient(135deg, var(--gold-bright), var(--terracotta));
+  color:var(--brown);
+  box-shadow:0 6px 20px rgba(240,196,25,.4);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(240,196,25,.6)}
+.btn-secondary{
+  background:transparent;
+  color:var(--gold-bright);
+  border:2px solid var(--gold);
+}
+.btn-secondary:hover{background:rgba(201,162,39,.15)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+.btn-submit{
+  background:linear-gradient(135deg, #2e7d32, #1b5e20);
+  color:#fff;
+  box-shadow:0 6px 20px rgba(46,125,50,.4);
+}
+
+.result-screen{
+  display:none;
+  text-align:center;
+  padding:3rem 1.5rem;
+  background:rgba(244,228,193,.96);
+  color:var(--brown);
+  border-radius:20px;
+  border:3px double var(--gold);
+  animation:slideIn .6s;
+}
+.result-screen.show{display:block}
+.result-score{
+  font-family:'Amiri',serif;
+  font-size:6rem;
+  font-weight:900;
+  color:var(--terracotta);
+  line-height:1;
+  margin:1rem 0;
+  text-shadow:3px 3px 0 var(--gold);
+}
+.result-grade{
+  font-size:1.8rem;
+  font-weight:700;
+  margin-bottom:1.5rem;
+  padding:.8rem 2rem;
+  border-radius:50px;
+  display:inline-block;
+}
+.grade-excellent{background:linear-gradient(135deg,#4caf50,#2e7d32);color:#fff}
+.grade-good{background:linear-gradient(135deg,#2196f3,#1565c0);color:#fff}
+.grade-pass{background:linear-gradient(135deg,#ff9800,#e65100);color:#fff}
+.grade-fail{background:linear-gradient(135deg,#f44336,#c62828);color:#fff}
+
+.result-stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1rem;
+  margin:2rem 0;
+}
+.result-stat{
+  background:rgba(59,36,18,.1);
+  border-radius:12px;
+  padding:1rem;
+  border:2px solid var(--gold);
+}
+.result-stat .n{font-family:'Amiri',serif;font-size:2rem;font-weight:900;color:var(--brown)}
+.result-stat .l{font-size:.85rem;color:var(--brown-light)}
+
+.review{
+  margin-top:2rem;
+  text-align:right;
+  max-height:600px;
+  overflow-y:auto;
+  padding-left:.5rem;
+}
+.review::-webkit-scrollbar{width:8px}
+.review::-webkit-scrollbar-track{background:rgba(0,0,0,.1);border-radius:10px}
+.review::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px}
+.review-item{
+  background:rgba(255,255,255,.6);
+  border-radius:12px;
+  padding:1.2rem;
+  margin-bottom:1rem;
+  border-right:5px solid var(--gold);
+}
+.review-item.wrong{border-right-color:#c62828;background:rgba(244,67,54,.08)}
+.review-item.correct{border-right-color:#2e7d32;background:rgba(76,175,80,.08)}
+.review-item .rq{font-weight:700;margin-bottom:.6rem;color:var(--brown);font-family:'Amiri',serif;font-size:1.1rem}
+.review-item .ra{font-size:.95rem;margin-bottom:.3rem}
+.review-item .ra.correct-ans{color:#2e7d32;font-weight:700}
+.review-item .ra.wrong-ans{color:#c62828}
+.review-item .expl{
+  background:rgba(201,162,39,.15);
+  padding:.7rem 1rem;
+  border-radius:8px;
+  margin-top:.6rem;
+  font-size:.9rem;
+  color:var(--brown-light);
+  border-right:3px solid var(--gold);
+}
+.review-item .expl::before{content:'💡 ';font-weight:700}
+
+footer{
+  background:#1a0f06;
+  color:var(--sand);
+  text-align:center;
+  padding:2rem 1rem;
+  border-top:2px solid var(--gold);
+  font-size:.9rem;
+}
+footer .gold{color:var(--gold-bright);font-family:'Amiri',serif;font-size:1.2rem}
+
+.reveal{opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .timeline::before{right:20px}
+  .tl-item{width:100%;padding-right:50px;padding-left:1rem;text-align:right!important;margin-right:0!important}
+  .tl-item::after{right:11px}
+  .exam-header{position:static}
+  .hero h1{font-size:2.2rem}
+  .q-text{font-size:1.1rem}
+  .option{font-size:.95rem;padding:.8rem 1rem}
+  .result-score{font-size:4rem}
+}
+</style>
 </head>
 <body>
 
-    <!-- LOCK SCREEN (hidden after 15/8) -->
-    <div id="lockScreen" class="lock-screen">
-        <div class="lock-content">
-            <div class="lock-icon">🔒</div>
-            <h1 class="lock-title">الموقع مقفول حاليًا</h1>
-            <p class="lock-subtitle">سيفتح مع بداية سنة البكالوريا يوم 15 أغسطس 2026</p>
-            <div class="countdown-big" id="lockCountdown">
-                <div class="cd-item"><div class="cd-value" id="lc-days">--</div><div class="cd-label">يوم</div></div>
-                <div class="cd-item"><div class="cd-value" id="lc-hours">--</div><div class="cd-label">ساعة</div></div>
-                <div class="cd-item"><div class="cd-value" id="lc-minutes">--</div><div class="cd-label">دقيقة</div></div>
-                <div class="cd-item"><div class="cd-value" id="lc-seconds">--</div><div class="cd-label">ثانية</div></div>
-            </div>
-            <div class="lock-message">
-                ⏳ باقي من الأيام: <span id="remainingDaysText">--</span> يوم<br>
-                🎓 يوسف · عمر · مصطفى · أحمد · أنس (هندسة) | جزار (بيزنس) | إبراهيم (طب)
-                <div class="surprise-note">🎁 هناك مفاجآت محترمة بانتظاركم... انتظروا!</div>
-            </div>
-            <div class="dev-signature">✨ تطوير يوسف جميل ✨</div>
-        </div>
+<!-- ========== الهيدر ========== -->
+<header class="hero" id="home">
+  <div class="hieroglyphs" id="hieroglyphs"></div>
+  <div class="hero-content">
+    <div class="cartouche">𓂀 بص يسطا هقولك حكاية 𓂀</div>
+    <h1>مصر عبر التاريخ</h1>
+    <p class="subtitle">يعني إيه دولة؟ وإزاي الفرس والهكسوس والرومان كلهم كانوا عايزين ياكلوا من الحلة؟</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="#lesson1" class="btn btn-primary">📖 يلا نبدأ يا معلم</a>
+      <a href="#exam" class="btn btn-secondary">📝 اجري على الامتحان</a>
+    </div>
+  </div>
+  <div class="scroll-hint">⬇</div>
+</header>
+
+<!-- ========== التنقل ========== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#lesson1">يعني إيه دولة؟</a>
+    <a href="#arkan">الأركان 4</a>
+    <a href="#geography">الحدود</a>
+    <a href="#power">السلطة</a>
+    <a href="#sovereignty">السيادة</a>
+    <a href="#components">ليه مصر صمدت؟</a>
+    <a href="#hyksos">الهكسوس</a>
+    <a href="#persians">الفرس</a>
+    <a href="#alexander">الإسكندر</a>
+    <a href="#romans">الرومان</a>
+    <a href="#exam">الامتحان</a>
+  </div>
+</nav>
+
+<!-- ========== الدرس 11 ========== -->
+<section class="section papyrus-bg" id="lesson1">
+  <div class="container">
+    <div class="title-wrap reveal">
+      <h2 class="section-title">يعني إيه "دولة" يا عم؟</h2>
+      <p class="section-subtitle">سؤال بسيط بس الإجابة عليه هتخليك تفهم كل حاجة بعد كده</p>
     </div>
 
-    <!-- MAIN APP (hidden until unlock) -->
-    <div id="mainApp">
-        <div class="app-container">
-            <aside class="sidebar" id="sidebar">
-                <div class="sidebar-header">
-                    <div class="sidebar-logo">📚 أصدقاء تانية بكالوريا</div>
-                    <div class="sidebar-subtitle">معًا نحو القمة ⚡</div>
-                </div>
-                <nav class="sidebar-nav">
-                    <div class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard',this)"><span class="nav-icon">🏠</span> لوحة التحكم</div>
-                    <div class="nav-item" data-page="timetable" onclick="navigateTo('timetable',this)"><span class="nav-icon">📅</span> جدول الدروس</div>
-                    <div class="nav-item" data-page="study" onclick="navigateTo('study',this)"><span class="nav-icon">📖</span> جلسات المذاكرة</div>
-                    <div class="nav-item" data-page="outings" onclick="navigateTo('outings',this)"><span class="nav-icon">🎉</span> أيام الخروج</div>
-                    <div class="nav-item" data-page="gallery" onclick="navigateTo('gallery',this)"><span class="nav-icon">🖼️</span> معرض الصور</div>
-                    <div class="nav-item" data-page="profiles" onclick="navigateTo('profiles',this)"><span class="nav-icon">👥</span> شخصية كل واحد</div>
-                    <div class="nav-item" data-page="memories" onclick="navigateTo('memories',this)"><span class="nav-icon">💝</span> جدار الذكريات</div>
-                    <div class="nav-item" data-page="goals" onclick="navigateTo('goals',this)"><span class="nav-icon">🎯</span> الأهداف</div>
-                    <div class="nav-item" data-page="stats" onclick="navigateTo('stats',this)"><span class="nav-icon">📊</span> إحصائيات</div>
-                </nav>
-                <div class="sidebar-footer">
-                    <span class="dev-credit">✨ تطوير يوسف جميل ✨</span><br>
-                    <span>© 2026 جميع الحقوق محفوظة</span>
-                </div>
-            </aside>
-            <main class="main-content" id="mainContent">
-                <div class="topbar">
-                    <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
-                    <div class="topbar-title"><span id="currentPageTitle">🏠 لوحة التحكم</span></div>
-                    <div class="topbar-actions">
-                        <span id="liveClock"></span>
-                        <button class="btn-icon" onclick="refreshData()">🔄</button>
-                    </div>
-                </div>
-
-                <div class="page active-page" id="page-dashboard">
-                    <div class="hero-section">
-                        <h1 class="hero-title">🎓 مجموعة أصدقاء تانية بكالوريا</h1>
-                        <p class="hero-subtitle">يوسف · جزار · أنس · إبراهيم · مصطفى · أحمد · عمرو — بدأنا سنة البكالوريا بقوة 💪</p>
-                        <div class="hero-stats">
-                            <div class="hero-stat"><div class="hero-stat-value" id="daysToExam">--</div><div class="hero-stat-label">يومًا على الامتحانات</div></div>
-                            <div class="hero-stat"><div class="hero-stat-value">7</div><div class="hero-stat-label">أصدقاء</div></div>
-                        </div>
-                    </div>
-                    <h2 class="section-title">⚡ نظرة سريعة</h2>
-                    <div class="cards-grid">
-                        <div class="card" onclick="navigateTo('timetable')"><div class="card-header">📅 جدول الدروس</div></div>
-                        <div class="card" onclick="navigateTo('study')"><div class="card-header">📖 جلسات المذاكرة</div></div>
-                    </div>
-                </div>
-
-                <div class="page" id="page-timetable"><h2>جدول الدروس</h2><table class="timetable"><tr><th>السبت</th><td>رياضيات</td></tr></table></div>
-                <div class="page" id="page-study"><h2>جلسات المذاكرة</h2></div>
-                <div class="page" id="page-outings"><h2>أيام الخروج</h2></div>
-                <div class="page" id="page-gallery"><div class="gallery-grid" id="galleryGrid"></div></div>
-                <div class="page" id="page-profiles"><div class="cards-grid" id="profilesGrid"></div></div>
-                <div class="page" id="page-memories"><div id="memoriesList"></div></div>
-                <div class="page" id="page-goals"><h2>الأهداف</h2></div>
-                <div class="page" id="page-stats"><h2>إحصائيات</h2></div>
-            </main>
-        </div>
+    <div class="dialogue reveal" data-dir="left">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>يسطا يا أستاذ، إحنا بنسمع كلمة "دولة" كل شوية... طب يعني إيه دولة بالظبط؟ أرض وشعب وخلاص؟</p>
+      </div>
     </div>
 
-    <script>
-        const UNLOCK_DATE = new Date('2026-08-15T00:00:00');
-        const lockScreen = document.getElementById('lockScreen');
-        const mainApp = document.getElementById('mainApp');
+    <div class="dialogue reveal" data-dir="right">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>يا ابني بص، الدولة مش مجرد أرض وشعب وخلاص. الدولة يا سيدي هي <strong>وحدة سياسية</strong> واخدة <strong>حيز جغرافي معين</strong>، وفيها <strong>شعب</strong> ماسك في بعضه وماشي على قوانين، وفيه <strong>سلطة</strong> بتدير كل حاجة، وكل ده بيتحرك بـ<strong>سيادة</strong> يعني محدش بيقولها "اعملي كده" من برة.</p>
+      </div>
+    </div>
 
-        function updateLockCountdown() {
-            const now = new Date();
-            const diff = UNLOCK_DATE - now;
-            if (diff <= 0) {
-                lockScreen.style.display = 'none';
-                mainApp.style.display = 'block';
-                initApp();
-                return;
-            }
+    <div class="dialogue reveal" data-dir="left">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>يعني زي عيلة كبيرة؟</p>
+      </div>
+    </div>
 
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((diff / (1000 * 60)) % 60);
-            const seconds = Math.floor((diff / 1000) % 60);
+    <div class="dialogue reveal" data-dir="right">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>أيوه بالظبط! بس العيلة دي عندها بيت (الحيز الجغرافي)، وسكان (الشعب)، وحاكم بياخد القرار (السلطة)، ومحدش من الجيران بيقوله يعمل إيه (السيادة). فهمت؟</p>
+      </div>
+    </div>
 
-            document.getElementById('lc-days').textContent = days;
-            document.getElementById('lc-hours').textContent = hours;
-            document.getElementById('lc-minutes').textContent = minutes;
-            document.getElementById('lc-seconds').textContent = seconds;
-            document.getElementById('remainingDaysText').textContent = days;
-        }
+    <div class="definition reveal">
+      <strong>📌 التعريف الموزون:</strong>
+      <p style="margin-top:.5rem">الدولة هي وحدة سياسية واخدة حيز جغرافي محدد، وفيها شعب قاعد على دعامة ثابتة وبيخضع لقوانينها، وبتديرها سلطة منظمة بتشيل هم الأمن والاستقرار، وبتتحرك بسيادتها في شؤونها الداخلية والخارجية.</p>
+    </div>
 
-        updateLockCountdown();
-        setInterval(updateLockCountdown, 1000);
+    <div class="tip reveal">
+      احفظ مكونات الدولة بالحروف دي عشان لو نسيت:
+      <div style="margin-top:.8rem;text-align:center">
+        <code>و ح ش س س</code>
+      </div>
+      <p style="margin-top:.8rem;text-align:center;font-weight:700">
+        <strong>و</strong>حدة سياسية — <strong>ح</strong>يز جغرافي — <strong>ش</strong>عب — <strong>س</strong>لطة — <strong>س</strong>يادة
+      </p>
+    </div>
 
-        const friendsData = [
-            { id:'youssef', name:'يوسف', emoji:'🧑‍💻', role:'هندسة - المبرمج', color:'#5b9cf5' },
-            { id:'gazar', name:'جزار', emoji:'🔥', role:'بيزنس - الروح المرحة', color:'#f09050' },
-            { id:'anas', name:'أنس', emoji:'🧠', role:'هندسة - العالم', color:'#4ecb71' },
-            { id:'ibrahim', name:'إبراهيم', emoji:'🏋️', role:'طب - الرياضي', color:'#9b6dff' },
-            { id:'mostafa', name:'مصطفى', emoji:'⚡', role:'هندسة - فيزياء', color:'#f0c060' },
-            { id:'ahmed', name:'أحمد', emoji:'🎨', role:'هندسة - فنان', color:'#f070a8' },
-            { id:'amr', name:'عمرو', emoji:'🎤', role:'هندسة - متحدث', color:'#5cd6d6' }
-        ];
+    <div class="joke-box reveal">
+      <p>يعني لو واحد قالك "مصر دولة" ومقلش عليها حيز جغرافي، قوله: "طب على أي أرض بتتحكم؟ في المريخ يعني؟" 😂</p>
+    </div>
+  </div>
+</section>
 
-        function navigateTo(page, navItem) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
-            document.getElementById('page-'+page)?.classList.add('active-page');
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            if(navItem) navItem.classList.add('active');
-            document.getElementById('currentPageTitle').textContent = {
-                dashboard:'🏠 لوحة التحكم', timetable:'📅 جدول الدروس', study:'📖 جلسات المذاكرة',
-                outings:'🎉 أيام الخروج', gallery:'🖼️ معرض الصور', profiles:'👥 شخصية كل واحد',
-                memories:'💝 جدار الذكريات', goals:'🎯 الأهداف', stats:'📊 إحصائيات'
-            }[page] || '';
-            if(page==='gallery') renderGallery();
-            if(page==='profiles') renderProfiles();
-            if(page==='memories') renderMemories();
-        }
+<!-- ========== الأركان ========== -->
+<section class="section papyrus-bg" id="arkan" style="background:linear-gradient(180deg,var(--papyrus),var(--papyrus-dark))">
+  <div class="container">
+    <div class="title-wrap reveal">
+      <h2 class="section-title">الأركان الأربعة... اللي من غيرهم الدولة بتبقى ناقصة</h2>
+      <p class="section-subtitle">زي كرسي بأربع رجلين... لو رجل اتكسرت، الكرسي بيقع</p>
+    </div>
 
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('open');
-        }
+    <div class="grid grid-2">
+      <!-- الشعب -->
+      <div class="card reveal">
+        <h3><span class="card-icon">👥</span>1. الشعب</h3>
+        <p>كل الناس اللي عايشة جوة البلد أو برة البلد بس ماسكة الجنسية المصرية.</p>
+        <div class="definition" style="margin-top:1rem">
+          <strong>ليه الشعب هو الركن الأساسي؟</strong>
+          <p style="margin-top:.4rem">لأن الدستور في المادة الرابعة بيقول بالحرف: "السيادة للشعب وحده، يمارسها ويحميها، وهو مصدر السلطات". يعني الشعب هو البوصلة.</p>
+        </div>
+        <p style="margin-top:1rem;font-weight:700;color:var(--terracotta)">الشعب بيعمل إيه في الدولة؟</p>
+        <ul>
+          <li><strong>سياسيًا:</strong> بينتخب الحكام وبيراقب الحكومة من خلال مجلس النواب</li>
+          <li><strong>اقتصاديًا:</strong> بيشتغل وينتج ويدفع الضرايب</li>
+          <li><strong>أمنيًا:</strong> بيلتزم بالدستور والقوانين وبيدعم الأمن</li>
+          <li><strong>هوية:</strong> بيحافظ على التراث والثقافة والعادات</li>
+          <li><strong>دفاعيًا:</strong> بيساند الجيش وبيتطوع في الأزمات</li>
+        </ul>
+        <div class="tip">
+          <code>س ا أ هـ د</code>
+          <p style="margin-top:.5rem;font-weight:700">س<small>ياسي</small> — ا<small>قتصادي</small> — أ<small>مني</small> — هـ<small>وية</small> — د<small>فاع</small></p>
+        </div>
+      </div>
 
-        function renderGallery() {
-            document.getElementById('galleryGrid').innerHTML = '<p style="text-align:center;">الصور ستظهر قريباً 🖼️</p>';
-        }
+      <!-- الحيز الجغرافي -->
+      <div class="card reveal">
+        <h3><span class="card-icon">🗺️</span>2. الحيز الجغرافي</h3>
+        <p>الرقعة اللي الدولة بتتحكم فيها، وبيشمل:</p>
+        <ul>
+          <li>اليابس (الأرض)</li>
+          <li>المياه الإقليمية</li>
+          <li>المجال الجوي</li>
+        </ul>
+        <div class="definition" style="margin-top:1rem">
+          <strong>حدود مصر بالأرقام:</strong>
+          <ul style="margin-top:.4rem">
+            <li>جنوب: دايرة عرض 22 (اتحددت سنة 1899)</li>
+            <li>شمال: ساحل البحر المتوسط</li>
+            <li>شرق: خليج العقبة + البحر الأحمر + حدود فلسطين (1906)</li>
+            <li>غرب: خط طول 25 (حدود ليبيا — 1925)</li>
+          </ul>
+        </div>
+        <p style="margin-top:1rem"><strong>المياه الإقليمية:</strong> 12 ميل بحري من خط الأساس للساحل.</p>
+        <p><strong>المجال الجوي:</strong> المساحة الطايرة فوق الأرض والمياه.</p>
+      </div>
 
-        function renderProfiles() {
-            document.getElementById('profilesGrid').innerHTML = friendsData.map(f =>
-                `<div class="card"><div class="card-header"><div class="card-avatar" style="background:${f.color};">${f.emoji}</div><div>${f.name} - ${f.role}</div></div></div>`
-            ).join('');
-        }
+      <!-- السلطة -->
+      <div class="card reveal">
+        <h3><span class="card-icon">🏛️</span>3. السلطة</h3>
+        <p>المؤسسات اللي بتدير البلد وبتسن القوانين وبتنفذها وبتحافظ على الأمن.</p>
+        <p style="margin-top:1rem;font-weight:700;color:var(--terracotta)">السلطات التلاتة وفق الدستور:</p>
+        <div class="table-wrap" style="margin-top:.8rem">
+          <table>
+            <tr><th>السلطة</th><th>المادة</th><th>بتعمل إيه؟</th></tr>
+            <tr><td>التشريعية</td><td>101</td><td>بتسن القوانين + الموازنة + بتراقب</td></tr>
+            <tr><td>التنفيذية</td><td>139/163</td><td>بتنفذ القوانين وبتدير الدولة</td></tr>
+            <tr><td>القضائية</td><td>184</td><td>بتفصل في الخلافات وبتصدر الأحكام</td></tr>
+          </table>
+        </div>
+        <div class="tip">
+          <code>ش ر ق</code>
+          <p style="margin-top:.5rem;font-weight:700">ش<small>رعية</small> — ر<small>ئيس</small> — ق<small>ضاء</small></p>
+        </div>
+      </div>
 
-        function renderMemories() {
-            document.getElementById('memoriesList').innerHTML = '<p>الذكريات ستملأ هذا المكان قريباً 💝</p>';
-        }
+      <!-- السيادة -->
+      <div class="card reveal">
+        <h3><span class="card-icon">👑</span>4. السيادة</h3>
+        <p>إن الدولة تاخد قرارها لوحدها من غير ما حد يقولها "لأ" من برة.</p>
+        <div class="grid grid-2" style="margin-top:1rem;gap:.8rem">
+          <div class="definition" style="margin:0">
+            <strong>جوة البلد (داخلية):</strong>
+            <ul style="margin-top:.3rem;font-size:.92rem">
+              <li>بتسن قوانينها</li>
+              <li>بتحفظ أمنها</li>
+              <li>بتدير شؤون مواطنيها</li>
+            </ul>
+          </div>
+          <div class="definition" style="margin:0">
+            <strong>برة البلد (خارجية):</strong>
+            <ul style="margin-top:.3rem;font-size:.92rem">
+              <li>بتعمل معاهدات</li>
+              <li>بتقيم علاقات دبلوماسية</li>
+              <li>بتمثل نفسها دوليًا</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        function refreshData() {
-            updateLockCountdown();
-        }
+    <div class="joke-box reveal">
+      <p>يعني لما تسمع إن دولة "مستقلة" وبتاخد قراراتها بنفسها، يبقى عندها سيادة. لو حد بيملي عليها، تبقى زي اللي بيسأل بابا قبل ما يخرج مع صحابه 😂</p>
+    </div>
+  </div>
+</section>
 
-        function updateClock() {
-            const now = new Date();
-            document.getElementById('liveClock').textContent = now.toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) + ' | ' + now.toLocaleTimeString('ar-EG');
-        }
+<!-- ========== الحيز الجغرافي ========== -->
+<section class="section papyrus-bg" id="geography">
+  <div class="container">
+    <div class="title-wrap reveal">
+      <h2 class="section-title">الحدود... حيطة البيت</h2>
+      <p class="section-subtitle">أرقام لو حفظتها مش هتنسى، عشان كده هنقفل عليها بالشلوط</p>
+    </div>
 
-        function initApp() {
-            renderGallery(); renderProfiles(); renderMemories();
-            setInterval(updateClock, 1000); updateClock();
+    <div class="stat-row reveal">
+      <div class="stat"><div class="num">22°</div><div class="label">دايرة عرض جنوب</div></div>
+      <div class="stat"><div class="num">25°</div><div class="label">خط طول غرب</div></div>
+      <div class="stat"><div class="num">12</div><div class="label">ميل مياه إقليمية</div></div>
+      <div class="stat"><div class="num">1906</div><div class="label">حدودنا مع فلسطين</div></div>
+    </div>
 
-            // exam countdown (38 days after unlock)
-            const examDate = new Date(UNLOCK_DATE.getTime() + 38*24*60*60*1000);
-            function updateExamCountdown() {
-                const diff = examDate - new Date();
-                const days = Math.floor(diff/(1000*60*60*24));
-                document.getElementById('daysToExam').textContent = days > 0 ? days : 0;
-            }
-            setInterval(updateExamCountdown, 1000); updateExamCountdown();
-        }
+    <div class="dialogue reveal" data-dir="left">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>طب يعني إيه حيز جغرافي يا عمنا؟ الأرض اللي إحنا قاعدين عليها وخلاص؟</p>
+      </div>
+    </div>
 
-        // If already unlocked
-        if (new Date() >= UNLOCK_DATE) {
-            lockScreen.style.display = 'none';
-            mainApp.style.display = 'block';
-            initApp();
-        }
-    </script>
+    <div class="dialogue reveal" data-dir="right">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>لأ يا حبيبي، الحيز الجغرافي مش بس الأرض. ده كمان المياه والهوا اللي فوقينا. عشان كده لو طيارة أجنبية عايزة تدخل مجالنا الجوي، لازم تاخد تصريح من الدولة، وإلا تبقى بتتطاول علينا.</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h3><span class="card-icon">🌊</span>ليه الحيز الجغرافي مهم؟</h3>
+      <p>مش مجرد خريطة على الحيطة، ده كيان كامل الدولة بتمارس فيه سلطتها وبتحمي مصالحها:</p>
+      <ul>
+        <li><strong>مثال 1:</strong> لو طيارة دخلت المجال الجوي من غير تصريح، دي بتبقى اعتداء على السيادة الجوية.</li>
+        <li><strong>مثال 2:</strong> الدولة بتحمي قناة السويس وبتراقب السفن العابرة، وده دليل على السيادة على الممرات المائية.</li>
+      </ul>
+      <div class="definition">
+        <strong>قاعدة ذهبية:</strong> مفيش دولة من غير حدود محددة ومعترف بيها. حتى لو جيرانك مش طايقينك، لازم يعترفوا بحدودك.
+      </div>
+    </div>
+
+    <div class="joke-box reveal">
+      <p>لو حد سألك في الامتحان "إيه أهم حاجة في الحيز الجغرافي؟" اكتب: "إنه هويتنا وأرضنا ومياهنا وهوائنا". ولو حد قلك "إيه رأيك؟" قوله "رأيي إن اللي يمد إيده على أرضنا نعضه" 😂</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== السلطة ========== -->
+<section class="section papyrus-bg" id="power" style="background:linear-gradient(180deg,var(--papyrus),var(--papyrus-dark))">
+  <div class="container">
+    <div class="title-wrap reveal">
+      <h2 class="section-title">السلطة... مين اللي بياخد القرار؟</h2>
+      <p class="section-subtitle">تلات سلطات بتكمل بعضها... زي فريق كورة</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <h3><span class="card-icon">📜</span>التشريعية</h3>
+        <p><strong>المادة 101:</strong> مجلس النواب هو اللي:</p>
+        <ul>
+          <li>بيسن القوانين</li>
+          <li>بيقر السياسة العامة</li>
+          <li>بيوافق على الموازنة</li>
+          <li>بيراقب السلطة التنفيذية</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3><span class="card-icon">⚖️</span>التنفيذية</h3>
+        <p><strong>المادة 139/163:</strong></p>
+        <ul>
+          <li>رئيس الجمهورية: رئيس الدولة ورئيس السلطة التنفيذية</li>
+          <li>الحكومة: رئيس الوزراء والوزراء</li>
+          <li>بتنفذ القوانين وبتدير شؤون الدولة</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3><span class="card-icon">🔨</span>القضائية</h3>
+        <p><strong>المادة 184:</strong></p>
+        <ul>
+          <li>مستقلة</li>
+          <li>بتتولاها المحاكم</li>
+          <li>بتصدر الأحكام وفق القانون</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dialogue reveal" style="margin-top:2rem">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>طب يعني إيه "السلطات التلاتة" يا عمنا؟ يعني في تلات حكومة؟</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>لأ يا حبيبي، دي مش تلات حكومات، دي تلات وظايف. زي ما في فريق كورة: في واحد بيخطط (التشريعية)، وواحد بينفذ الخطة (التنفيذية)، وواحد بيحكم على الأخطاء (القضائية). لو الاتنين الأولانيين اتخانقوا، الحكم بيحل الخلاف.</p>
+      </div>
+    </div>
+
+    <div class="tip reveal" style="margin-top:2rem">
+      <p style="font-weight:700;text-align:center;font-size:1.1rem">
+        🔑 القاعدة الذهبية: قوة الدولة في قوة مؤسساتها. ومحدش فوق القانون.
+      </p>
+    </div>
+
+    <div class="joke-box reveal">
+      <p>الناس بتفتكر إن السلطة معناها واحد بيحكم وخلاص. لأ يا صاحبي، السلطة مسؤولية. لو حاكم غلط، القضاء بيعدله. لو رئيس غلط، مجلس النواب بيراقبه. لو الشعب غلط... يبقى ربنا يستر 😂</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== السيادة ========== -->
+<section class="section papyrus-bg" id="sovereignty">
+  <div class="container">
+    <div class="title-wrap reveal">
+      <h2 class="section-title">السيادة... يعني إيه محدش يقولنا اعملوا إيه؟</h2>
+      <p class="section-subtitle">هي دي اللي بتخلي الدولة "راجل" مش "عيال يتحرك بأمر غيره"</p>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>طب يا عمنا، يعني إيه سيادة؟ وليه بنقول "مصر دولة ذات سيادة"؟</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>يعني باختصار: الدولة بتاخد قرارها لوحدها من غير ما حد يملي عليها. جوة البلد بتعمل اللي هي عايزاه في قوانينها وأمنها، وبرة البلد بتعمل معاهدات وعلاقات زي ما يريحها. لو حد حاول يفرض عليها حاجة، ترفض.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <h3><span class="card-icon">🏛️</span>السيادة الداخلية</h3>
+        <p>الدولة بتحط قوانينها، بتحفظ أمنها، وبتدير شؤون مواطنيها من غير ضغط خارجي.</p>
+      </div>
+      <div class="card reveal">
+        <h3><span class="card-icon">🌍</span>السيادة الخارجية</h3>
+        <p>الدولة بتعمل معاهدات، بتقيم علاقات دبلوماسية، بتحمي مصالحها، وبتمثل نفسها في المنظمات الدولية.</p>
+      </div>
+    </div>
+
+    <div class="joke-box reveal">
+      <p>مصر بتحب تقولك: "أنا حرة، محدش يوصي عليا". عشان كده جملال حمدان قال عليها "دولة نهر وموقعها برزخ" — يعني تبقى زراعية مستقرة وبرضه جسر بين القارات. زي اللي عنده بيت على الطريق السريع — عنده خصوصية وكمان كل الناس بتمر عليه 😂</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== المقومات ========== -->
+<section class="section papyrus-bg" id="components" style="background:linear-gradient(180deg,var(--papyrus-dark),var(--papyrus))">
+  <div class="container">
+    <div class="title-wrap reveal">
+      <h2 class="section-title">ليه مصر صمدت ودول تانية وقعت؟</h2>
+      <p class="section-subtitle">فيه 6 أسباب تخليها تستمر من آلاف السنين</p>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>يا عمنا، إحنا بنسمع إن مصر من أقدم الدول. يعني إيه اللي خلاها تستمر كل ده وهي اللي حوالينها وقعت؟</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>أيوه يا حبيبي، مصر عندها 6 حاجات كده بتخليها "قوية" و"ثابتة". تعال أقولك عليهم واحد واحد.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <h3><span class="card-icon">🌍</span>1. الموقع والحدود</h3>
+        <p>مصر قاعدة في قلب قارات العالم القديم (آسيا وأفريقيا وأوروبا)، وده خلاها نقطة التقاء حضارات. عندها كمان حدود طبيعية (الوادي والدلتا) بتحميها.</p>
+        <div class="definition">
+          <strong>جمال حمدان بيقول:</strong> "مصر دولة نهر وموقعها دولة برزخ" — النيل خلاها زراعية مستقرة، والموقع خلاها جسر بين القارات.
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3><span class="card-icon">💧</span>2. نهر النيل</h3>
+        <p>النيل هو أهم حاجة في مصر. بسببه المصري القديم تحول من "واحد بيلم ثمار" لواحد "مزارع مستقر". وهو اللي خلق فكرة الحكومة المركزية أصلاً عشان ينظم المية.</p>
+        <ul>
+          <li>أراضي خصبة</li>
+          <li>معادن</li>
+          <li>أحجار بناء</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h3><span class="card-icon">🤝</span>3. التجانس البشري</h3>
+        <p>مصر من أكثر الدول اللي شعبها متجانس. المصريين انصهروا في بوتقة واحدة من قديم. ولو دخل عليهم محتل، بيأثرش عليهم، بالمقلوب هو اللي بيتأثر بيهم.</p>
+      </div>
+
+      <div class="card reveal">
+        <h3><span class="card-icon">🏛️</span>4. الحكومة المركزية</h3>
+        <p>لما الملك مينا (نعرمر) وحّد القطرين، أسس حكومة مركزية قوية. وده الفرق بين "تجمعات صغيرة" و"دولة منظمة". يعني من "قرى متفرقة" لـ"دولة واحدة".</p>
+      </div>
+
+      <div class="card reveal">
+        <h3><span class="card-icon">🛡️</span>5. الجيش</h3>
+        <p>جيش من أبناء مصر. مهمته مش يحتل حد، مهمته يبني ويحمي ويحافظ على الأرض. وعقيدته: "مش بنعتدي، بس منسمحش لحد يعتدي".</p>
+        <div class="definition">
+          <strong>عقيدة الجيش المصري:</strong> يبني ويحمي ويحافظ على الأرض ولا يعتدي.
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3><span class="card-icon">🏺</span>6. الهوية المصرية</h3>
+        <p>المصريين حافظوا على لغتهم وثقافتهم وتراثهم عبر العصور. وده اللي خلا مصر تفضل مصر مهما حصل. الحكومة دلوقتي بتحمي التراث وبتعرّف الأجيال بتاريخها.</p>
+      </div>
+    </div>
+
+    <div class="tip reveal" style="margin-top:2rem;text-align:center">
+      <code>م و ت ح ق هـ</code>
+      <p style="margin-top:.8rem;font-weight:700;font-size:1.1rem">
+        م<small>وقع</small> — و<small>موارد</small> — ت<small>جانس</small> — ح<small>كومة</small> — ق<small>وة عسكرية</small> — هـ<small>وية</small>
+      </p>
+    </div>
+
+    <div class="joke-box reveal">
+      <p>يعني مصر زي اللي عنده: بيت في نص البلد (موقع)، وبيت بيصب عليه مية من كل حتة (النيل)، وأهل بيسندوا بعض (تجانس)، وحاكم شغال (حكومة)، وجيش صاحي (قوة عسكرية)، وهو نفسه فخور بأصله (هوية). مش ممكن حد يوقعه بسهولة 😂</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== الهكسوس ========== -->
+<section class="section papyrus-bg" id="hyksos" style="background:linear-gradient(180deg,#2c1810,#3b2412);color:var(--sand)">
+  <div class="container">
+    <div class="title-wrap reveal">
+      <h2 class="section-title" style="color:var(--gold-bright)">الهكسوس... أول ناس دخلت البلد غصب</h2>
+      <p class="section-subtitle" style="color:var(--sand)">أول احتلال لمصر، بس هو اللي علّم المصريين يعني إيه جيش قوي</p>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>تعال بقى أحكيلك حكاية أول احتلال يا حبيبي. في آخر عصر الدولة الوسطى، السلطة المركزية ضعفت ومبقتش قادرة تحمي حدودها الشمالية الشرقية. فالفرصة بقت سانحة للهكسوس إنهم يتسللوا من الدلتا.</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>مين الهكسوس دول يا عمنا؟</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>قبائل آسيوية جايين من الشرق. استغلوا ضعف مصر، سيطروا على شمال البلد (الدلتا)، وعملوا عاصمتهم اسمها أواريس. تخيل بقى: حد يخش بيتك، يقعد في الصالة، ويقولك أنا صاحب البيت الجديد! 😠</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:2rem">
+      <div class="card reveal" style="background:rgba(244,228,193,.95)">
+        <h3><span class="card-icon">⚔️</span>ليه الهكسوس نجحوا؟</h3>
+        <ul>
+          <li><strong>ضعف السلطة المركزية</strong> في آخر الدولة الوسطى</li>
+          <li><strong>عجز الدولة</strong> عن حماية الحدود الشمالية الشرقية</li>
+          <li><strong>تفوقهم العسكري</strong> (أسلحة متطورة + عربيات حربية بتجري)</li>
+          <li><strong>اختاروا الدلتا</strong> لأنها أخصب وأقرب لمناطق التجارة</li>
+          <li><strong>عاصمتهم أواريس</strong> بقت مركزهم</li>
+        </ul>
+        <div class="tip">
+          <code>ض ع ت ا</code>
+          <p style="margin-top:.5rem;font-weight:700">ض<small>عف</small> — ع<small>جز</small> — ت<small>فوق عسكري</small> — ا<small>ختيار الدلتا</small></p>
+        </div>
+      </div>
+
+      <div class="card reveal" style="background:rgba(244,228,193,.95)">
+        <h3><span class="card-icon">👑</span>ليه الدلتا بالتحديد؟</h3>
+        <p>عشان الدلتا كانت:</p>
+        <ul>
+          <li>أخصب أرض زراعية</li>
+          <li>أقرب حتة لطرق التجارة اللي جاية من آسيا</li>
+          <li>السيطرة عليها = التحكم في اقتصاد البلد كله</li>
+        </ul>
+        <p style="margin-top:.8rem">يعني زي اللي ياخد المخبز في الحتة، تبقى الناس كلها محتاجاه 😂</p>
+      </div>
+    </div>
+
+    <div class="title-wrap reveal" style="margin-top:4rem">
+      <h3 style="font-family:'Amiri',serif;font-size:2rem;color:var(--gold-bright)">حكاية طرد الهكسوس... س ك أ</h3>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>طب إحنا سكتنا كده؟ مش معقول المصريين يسبوهم!</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>طبعًا لأ! المصريين قالوا: "كده بضان، لازم نتحرك". وده اللي حصل في 3 مراحل: <strong>سقنن رع</strong> بدأ التحدي، بعدين <strong>كامس</strong> رتب وحضّر وقطع الإمدادات، وأخيراً <strong>أحمس</strong> حسم ونصر. عشان كده بنسميهم "س ك أ".</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-card" style="background:rgba(244,228,193,.95)">
+          <h4>المرحلة الأولى: سقنن رع — التحدي</h4>
+          <p style="color:var(--brown-light);font-size:.95rem"><strong>سقنن رع</strong> كان أمير طيبة، بدأ يوسع نفوذه لحد أبيدوس، وبدأ يدفع الهكسوس ناحية الشمال. قُتل في المعركة، بس شرارة المقاومة ولعتها. زي اللي يقولك "أنا مش هرجع في كلمتي" وخلاص.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-card" style="background:rgba(244,228,193,.95)">
+          <h4>المرحلة الثانية: كامس — التخطيط</h4>
+          <p style="color:var(--brown-light);font-size:.95rem"><strong>كامس</strong> طلع أذكى من والده. قالك "مش هقف أضرب فيهم وأنسى الإمدادات"، فعمل خطة عسكرية بتقطع طرق الإمداد اللي جاية من كوش. عزل الهكسوس. انتصر في مصر الوسطى. بس مات قبل المعركة الحاسمة. زي لاعب كورة بيسجل 2 ويموت قبل الماتش يخلص.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-card" style="background:rgba(244,228,193,.95)">
+          <h4>المرحلة الثالثة: أحمس — الحسم</h4>
+          <p style="color:var(--brown-light);font-size:.95rem"><strong>أحمس</strong> أخو كامس قعد على العرش وقرر يخلص الموضوع. حاصر الهكسوس في أواريس، طاردهم خارج مصر، وأخضع حكام الأقاليم، وأسس أول إمبراطورية في التاريخ المصري. الراجل ده عمل حاجة مفيش حد قبل كده عملها!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip reveal" style="text-align:center">
+      <code>س ك أ</code>
+      <p style="margin-top:.5rem;font-weight:700">س<small>قنن رع</small> — ك<small>امس</small> — أ<small>حمس</small></p>
+    </div>
+
+    <div class="card reveal" style="margin-top:3rem">
+      <h3><span class="card-icon">👸</span>الملكة إياح حتب... الست اللي كانت معاهم في الخندق</h3>
+      <p>زوجة سقنن رع وأم كامس وأحمس. لما جوزها مات، مضيعتش وقت. جمعت جيشها، حمَت الناس، أعادت الهاربين، جمّعت اللي مشتت، وحافظت على الصعيد. أحمس ابنها سجلها لوحة على الكرنك. دي الست اللي نقول عليها "بنت جدعة" 😎</p>
+    </div>
+
+    <div class="grid grid-3 reveal" style="margin-top:2rem">
+      <div class="card" style="background:rgba(201,162,39,.15);border-color:var(--gold)">
+        <h3 style="color:var(--gold-bright);font-size:1.2rem"><span class="card-icon">🛡️</span>تطوير الجيش</h3>
+        <p style="color:var(--sand)">المصريين أخدوا العجلات الحربية من الهكسوس وطوّروها وحسنوها. يعني حتى من عدوك تقدر تتعلم.</p>
+      </div>
+      <div class="card" style="background:rgba(201,162,39,.15);border-color:var(--gold)">
+        <h3 style="color:var(--gold-bright);font-size:1.2rem"><span class="card-icon">🏛️</span>تأمين الحدود</h3>
+        <p style="color:var(--sand)">بعد الطرد، المصريين بنوا أول إمبراطورية وأمّنوا الحدود عشان محدش يفكر يكرر الموضوع.</p>
+      </div>
+      <div class="card" style="background:rgba(201,162,39,.15);border-color:var(--gold)">
+        <h3 style="color:var(--gold-bright);font-size:1.2rem"><span class="card-icon">🤝</span>الوحدة الوطنية</h3>
+        <p style="color:var(--sand)">الوحدة هي السبيل الوحيد للتحرر. من غيرها إحنا بنبقى فرائس.</p>
+      </div>
+    </div>
+
+    <div class="joke-box reveal" style="background:rgba(255,107,53,.15);border-color:var(--fun)">
+      <p>الدرس المستفاد من الهكسوس: "اللي ينام على ضعفه، غيره هياخد مكانه". فخلي بالك من حالك يا صاحبي 😂</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== الفرس ========== -->
+<section class="section papyrus-bg" id="persians">
+  <div class="container">
+    <div class="title-wrap reveal">
+      <h2 class="section-title">الفرس... لما جاء حد تاني وقال "أنا عايز مصر"</h2>
+      <p class="section-subtitle">525 ق.م — الفرس دخلوا البلد وأخدوا الحكم غصب</p>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>يا عمنا، يعني إيه "قمبيز"؟ ده اسم أكل ولا اسم ملك؟</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>هههه لأ يا حبيبي، قمبيز ده ملك فارسي، ابن قورش. جه بمصر سنة 525 ق.م، قابل الجيش المصري في شرق الدلتا، كسب المعركة، ودخل مصر وأسس الأسرة السابعة والعشرين. يعني خلاص، مصر بقت ولاية فارسية.</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>طب إحنا سكتنا؟ مش معقول!</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>طبعاً لأ! المصريين عملوا ثورات ومقاومة. رفضوا الاحتلال الفارسي وطلعوا حركات مقاومة للاستقلال. المصريين بطبعهم مبيحبوش حد يتحكم فيهم. ده حتى في الأمثال: "مصر مش بتتحكم، مصر بتحكم".</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:2rem">
+      <div class="card reveal">
+        <h3><span class="card-icon">⚔️</span>الأحداث بالأرقام</h3>
+        <ul>
+          <li>سنة <strong>525 ق.م</strong>: معركة شرق الدلتا</li>
+          <li>الملك الفارسي <strong>قمبيز الثاني</strong> قاد الحملة</li>
+          <li>هزيمة المصريين + دخول الفرس</li>
+          <li>تأسيس <strong>الأسرة السابعة والعشرين</strong></li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h3><span class="card-icon">🔥</span>المقاومة الشعبية</h3>
+        <p>الشعب المصري رفض الاحتلال الفارسي وطلعوا ثورات ومقاومة شعبية. الفرس عملوا ضرائب تقيلة، والمصريين ردوا بالمقاومة. القصة دي بتثبت إن المصريين حتى لو انكسروا مؤقتًا، بيرجعوا يقفوا تاني.</p>
+      </div>
+    </div>
+
+    <div class="joke-box reveal">
+      <p>الفرس قالوا للمصريين: "احنا هنحكمكم". المصريين ردوا: "طيب بص، احنا هنقعد في بيتنا، بس مش هنسمع كلامك". النتيجة: الفرس مشيوا في الآخر. المصري عنيد يا صاحبي 😂</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== الإسكندر ========== -->
+<section class="section papyrus-bg" id="alexander" style="background:linear-gradient(180deg,var(--papyrus),var(--papyrus-dark))">
+  <div class="container">
+    <div class="title-wrap reveal">
+      <h2 class="section-title">الإسكندر الأكبر... اللي دخل مصر من غير ما يضرب طلقة</h2>
+      <p class="section-subtitle">332 ق.م — لأن المصريين شافوه "بيخلصهم" من الفرس</p>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>يا عمنا، يعني إيه "دخل مصر من غير مقاومة"؟ ده بجد ولا هزار؟</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>أيوه بجد! لما وصل مصر سنة 332 ق.م، كان الفرس محتلينها ومتعبين المصريين بالضرائب. المصريين قالوا: "الراجل ده ممكن يخلصنا". فدخل من غير مقاومة تذكر. زي اللي بيتفرج على ماتش، وفجأة فريق بيسجل هدف في الوقت القاتل، وكل الناس بتحبه من غير ما يطلب.</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>طب وبعدين؟ عمل إيه؟</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>عمل حاجتين: أولاً، قالهم "أنا ابن آمون" عشان يقنعهم إنه مش غريب. وتانيًا، احترم عاداتهم وتقاليدهم. وبعد كده أسس مدينة الإسكندرية عشان تبقى مركز تجاري وثقافي. الراجل ده كان ذكي بجد.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:2rem">
+      <div class="card reveal">
+        <h3><span class="card-icon">👑</span>إزاي ثبّت نفوذه؟</h3>
+        <ul>
+          <li>قال إنه ابن الإله آمون (حيلة دعاية)</li>
+          <li>احترم العادات والتقاليد المصرية</li>
+          <li>أسس مدينة الإسكندرية</li>
+          <li>حافظ على الجيش والجيرة العسكرية</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h3><span class="card-icon">🤔</span>رأيان متعارضان</h3>
+        <div class="definition" style="margin:0 0 .8rem 0">
+          <strong>الرأي الأول:</strong> المصريون شافوه مُحرر من الفرس، فاستقبلوه بحفاوة واحترم تقاليدهم الدينية.
+        </div>
+        <div class="definition" style="margin:0">
+          <strong>الرأي الثاني:</strong> المصريون استقبلوه بحذر، وشارك الكهنة ورجال الحكم في نيته، مستخدمًا توازنًا بين القوة العسكرية والسياسة لكسب ثقة السكان.
+        </div>
+      </div>
+    </div>
+
+    <div class="tip reveal" style="margin-top:2rem">
+      <p style="font-weight:700;text-align:center">🔑 الدرس: حتى لو حد جه بالطيبة، اسأل نفسه الأول: "إيه مصلحته الحقيقية؟"</p>
+    </div>
+
+    <div class="joke-box reveal">
+      <p>الإسكندر ده كان شغال بنظرية "اسمك مش مهم، اللي بيدخل من غير ما يضرب هو اللي بيكسب". وده اللي عمله فعلاً. بس المصريين بعد كده فهموا اللعبة... زي ما هنشوف.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== البطالمة والرومان ========== -->
+<section class="section papyrus-bg" id="romans">
+  <div class="container">
+    <div class="title-wrap reveal">
+      <h2 class="section-title">البطالمة والرومان... مصر في إيد الغرباء</h2>
+      <p class="section-subtitle">من 323 ق.م لحد ما بقيت ولاية رومانية</p>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar student">🧑‍🎓</div>
+      <div class="bubble">
+        <div class="name">التلميذ البضان</div>
+        <p>يعني إيه "البطالمة" يا عمنا؟ ده نوع أكل تاني؟</p>
+      </div>
+    </div>
+
+    <div class="dialogue reveal">
+      <div class="avatar pharaoh">👑</div>
+      <div class="bubble">
+        <div class="name">المعلم الفاجر</div>
+        <p>هههه لأ يا صاحبي، البطالمة دول ناس. بعد ما الإسكندر مات سنة 323 ق.م، حصل خلاف بين قادة جيشه على مين يحكم إيه. وفي خضم الخلاف، ظهر القائد <strong>بطلميوس بن لاجوس</strong>، سيطر على مصر، وعملها قاعدة لحكمه. وده كان بداية دولة البطالمة.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <h3><span class="card-icon">👑</span>دولة البطالمة (323 ق.م)</h3>
+        <p>بعد موت الإسكندر، الإمبراطورية اتقسمت بين قواده. بطلميوس أخد مصر، وبدأت فترة جديدة في تاريخ مصر. بس مع الوقت، البطالمة دخلوا في صراعات داخلية وضعفوا.</p>
+      </div>
+
+      <div class="card reveal">
+        <h3><span class="card-icon">🦅</span>مصر في إيد الرومان</h3>
+        <p>مصر كانت مهمة جدًا للرومان؛ لأنها:</p>
+        <ul>
+          <li>أحد أهم مصادر الحبوب في العالم القديم</li>
+          <li>موقعها بيسمح بالتحكم في طرق التجارة بين الشرق والغرب</li>
+        </ul>
+        <p style="margin-top:.8rem">بعد معركة <strong>أكتيوم البحرية</strong> وهزيمة كليوباترا السابعة، أكتافيوس سيطر على مصر وبقت ولاية رومانية.</p>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:2rem">
+      <h3><span class="card-icon">⚖️</span>الحكم الروماني... حكم بقبضة من حديد</h3>
+      <p>كانت مصر بتتدار بواسطة حاكم روماني، الإمبراطور بيعينه مباشرة، ومحدش يقدر يدخل مصر من غير إذن خاص من الإمبراطور. ليه؟ لأن مصر كانت "الكنز" بتاع روما، ومينفعش حد يقربلها.</p>
+    </div>
+
+    <div class="card reveal" style="margin-top:2rem">
+      <h3><span class="card-icon">🔥</span>المقاومة المصرية... عصر الشهداء</h3>
+      <p>الرومان ضيقوا على المصريين، وخصوصًا بعد ما المصريين دخلوا المسيحية. عذّبوهم، سجنوهم، قتلوهم، هدّوا كنائسهم، وحرقوا كتبهم. ووصل الاضطهاد لأقصى درجة في عهد الإمبراطور <strong>دقلديانوس</strong>، حتى عُرف العصر ده في مصر بـ <strong>"عصر الشهداء"</strong>.</p>
+      <p style="margin-top:.8rem">كل ده انتهى بعد ما الإمبراطور <strong>سقطنطين</strong> اعترف بالمسيحية وأعلن التسامح الديني.</p>
+    </div>
+
+    <div class="grid grid-3 reveal" style="margin-top:2rem">
+      <div class="card" style="background:linear-gradient(135deg,rgba(30,96,145,.15),rgba(30,96,145,.05));border-color:var(--nile)">
+        <h3 style="color:var(--nile-deep);font-size:1.2rem">⛪ المسيحية</h3>
+        <p>رسّخت قيم المحبة والتسامح، وظهرت الرهبنة، وازدهرت اللغة والفنون القبطية.</p>
+      </div>
+      <div class="card" style="background:linear-gradient(135deg,rgba(181,101,29,.15),rgba(181,101,29,.05));border-color:var(--terracotta)">
+        <h3 style="color:var(--terracotta);font-size:1.2rem">🔥 الثورات</h3>
+        <p>بسبب الضرائب والاضطهاد، المصريون ثاروا وحاولوا استعادة حكمهم.</p>
+      </div>
+      <div class="card" style="background:linear-gradient(135deg,rgba(201,162,39,.15),rgba(201,162,39,.05));border-color:var(--gold)">
+        <h3 style="color:var(--gold-deep);font-size:1.2rem">🏺 الهوية</h3>
+        <p>رغم الاحتلال، المصريون فضلوا متمسكين بهويتهم ورافضين السيطرة الأجنبية.</p>
+      </div>
+    </div>
+
+    <div class="joke-box reveal">
+      <p>الرومان افتكروا إن مصر هتبقى سهلة زي الفرس. بس المصريين قالولهم: "احنا بنستحمل، بس مش بننسى". لحد ما جه الإسلام وفتح مصر سنة 641م، وبدأ فصل جديد خالص.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== الامتحان ========== -->
+<section class="exam-section" id="exam">
+  <div class="container">
+    <div class="title-wrap reveal">
+      <h2 class="section-title">📝 امتحان شامل يا معلم</h2>
+      <p class="section-subtitle">30 سؤال اختيار من متعدد — 25 دقيقة — تصحيح فوري مع شرح كل إجابة</p>
+    </div>
+
+    <div id="examIntro" class="card reveal" style="text-align:center;background:rgba(244,228,193,.95);color:var(--brown)">
+      <h3 style="justify-content:center"><span class="card-icon">📜</span>اقرأ التعليمات الأول يا نجم</h3>
+      <ul style="display:inline-block;text-align:right;margin:1rem auto">
+        <li>عدد الأسئلة: <strong>30 سؤال</strong></li>
+        <li>الوقت: <strong>25 دقيقة</strong> بس</li>
+        <li>لكل سؤال إجابة واحدة صحيحة</li>
+        <li>تقدر تتنقل بين الأسئلة براحتك</li>
+        <li>لما الوقت يخلص، الامتحان بيتسلم لوحده</li>
+        <li>في الآخر هتشوف نتيجتك + شرح كل سؤال</li>
+      </ul>
+      <div style="margin-top:1.5rem">
+        <button class="btn btn-primary" onclick="startExam()">🚀 يلا نبدأ بقى</button>
+      </div>
+    </div>
+
+    <div id="examBody" style="display:none">
+      <div class="exam-header">
+        <div class="timer" id="timer">
+          <span class="timer-icon">⏳</span>
+          <span id="timerText">25:00</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="exam-info">
+          <strong id="answeredCount">0</strong> / 30 تمت الإجابة
+        </div>
+      </div>
+
+      <div class="q-nav" id="qNav"></div>
+
+      <div id="questionArea"></div>
+
+      <div class="exam-controls">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQ()">⬅ اللي فات</button>
+        <button class="btn btn-submit" id="submitBtn" onclick="submitExam()" style="display:none">✅ سلّم الامتحان</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQ()">التالي ➡</button>
+      </div>
+    </div>
+
+    <div id="resultScreen" class="result-screen"></div>
+  </div>
+</section>
+
+<!-- ========== الفوتر ========== -->
+<footer>
+  <p class="gold">𓂀 مصر عبر التاريخ 𓂀</p>
+  <p style="margin-top:.5rem">حكاية بلد مش بتنهزم بسهولة</p>
+  <p style="margin-top:.5rem;opacity:.7;font-size:.85rem">اتعمل بحب عشانك يا نجم 😎</p>
+</footer>
+
+<script>
+/* ========== الهيروغليفية الطايرة ========== */
+const glyphs = ['𓂀','𓃭','𓅓','𓆣','𓇳','𓈖','𓉐','𓊪','𓋹','𓌙','𓍿','𓎛','𓏏','𓐍','𓁹','𓃀','𓄿','𓅱','𓆑','𓇋'];
+const glyphContainer = document.getElementById('hieroglyphs');
+for(let i=0;i<20;i++){
+  const g = document.createElement('div');
+  g.className = 'hieroglyph';
+  g.textContent = glyphs[i % glyphs.length];
+  g.style.left = Math.random()*100 + '%';
+  g.style.animationDuration = (12 + Math.random()*12) + 's';
+  g.style.animationDelay = (Math.random()*10) + 's';
+  g.style.fontSize = (1.5 + Math.random()*3) + 'rem';
+  glyphContainer.appendChild(g);
+}
+
+/* ========== Observer للحركات ========== */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+    }
+  });
+},{threshold:.15});
+
+document.querySelectorAll('.reveal, .dialogue, .tl-item').forEach(el=>{
+  observer.observe(el);
+});
+
+document.querySelectorAll('.nav a').forEach(a=>{
+  a.addEventListener('click',function(){
+    document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+/* ============================================================
+   ============== الامتحان يا معلم =========================
+   ============================================================ */
+
+const questions = [
+  {
+    q: "الشعب هو المصدر الوحيد للسلطات في مصر. المادة اللي بتقول كده رقم كام؟",
+    options: ["المادة الأولى","المادة الرابعة","المادة 101","المادة 184"],
+    correct: 1,
+    expl: "المادة الرابعة من الدستور بتنص على إن السيادة للشعب وحده، يمارسها ويحميها، وهو مصدر السلطات."
+  },
+  {
+    q: "«الدولة وحدة سياسية بتشغل حيز جغرافي محدد» — التعريف ده بيميزه إيه؟",
+    options: ["إنه بيركز على العسكرية بس","إنه بيجمع بين العناصر المادية والمعنوية","إنه بيهمل السيادة","إنه بيقصر الدولة على الأرض بس"],
+    correct: 1,
+    expl: "التعريف الحديث بيجمع بين العناصر المادية (الحيز) والمعنوية (السلطة والسيادة والشعب)."
+  },
+  {
+    q: "ليه الشعب هو الركن الأصيل في قيام الدولة؟",
+    options: ["عشان الأكثر عددًا","عشان هو مصدر السلطات وصاحب السيادة","عشان بيدفع الضرائب بس","عشان بيدافع عن الحدود بس"],
+    correct: 1,
+    expl: "الشعب هو مصدر السلطات وصاحب السيادة، وبيشمل كل المواطنين جوة الدولة أو برة."
+  },
+  {
+    q: "وفق الدستور المصري، السيادة بتكون لمين؟",
+    options: ["للحكومة","للشعب وحده","للسلطة القضائية","لرئيس الجمهورية"],
+    correct: 1,
+    expl: "المادة الرابعة: السيادة للشعب وحده، يمارسها ويحميها، وهو مصدر السلطات."
+  },
+  {
+    q: "إيه اللي يعتبر من مظاهر السيادة الداخلية مش الخارجية؟",
+    options: ["إبرام المعاهدات","التمثيل في المنظمات الدولية","سن القوانين وحفظ الأمن","إقامة علاقات دبلوماسية"],
+    correct: 2,
+    expl: "السيادة الداخلية بتشمل: سن القوانين، حفظ الأمن، إدارة شؤون المواطنين من غير ضغوط خارجية."
+  },
+  {
+    q: "دايرة عرض 22 شمالاً بتمثل حدود مصر:",
+    options: ["الشمالية","الشرقية","الجنوبية","الغربية"],
+    correct: 2,
+    expl: "دايرة عرض 22 شمالاً هي الحدود الجنوبية لمصر، واتحددت سنة 1899 للفصل عن السودان."
+  },
+  {
+    q: "خط الحدود بين مصر وفلسطين اتحدد سنة كام؟",
+    options: ["1899","1906","1925","1919"],
+    correct: 1,
+    expl: "خط الحدود البرية بين مصر وفلسطين اتحدد سنة 1906."
+  },
+  {
+    q: "عرض المياه الإقليمية لمصر قد إيه؟",
+    options: ["6 أميال بحرية","10 أميال بحرية","12 ميل بحري","24 ميل بحري"],
+    correct: 2,
+    expl: "المياه الإقليمية بتمتد عادة لـ12 ميل بحري من خط الأساس للساحل."
+  },
+  {
+    q: "المجال الجوي للدولة بيشمل:",
+    options: ["اليابس بس","المياه الإقليمية بس","اليابس والمياه الإقليمية","الفضاء الخارجي"],
+    correct: 2,
+    expl: "المجال الجوي هو المساحة الرأسية اللي بتعلو اليابس والمياه الإقليمية."
+  },
+  {
+    q: "المادة 101 من الدستور المصري بتتكلم عن:",
+    options: ["السلطة التنفيذية","السلطة القضائية","السلطة التشريعية","رئيس الجمهورية"],
+    correct: 2,
+    expl: "المادة 101 بتنص على إن مجلس النواب بيتولى سلطة التشريع وإقرار السياسة العامة والموازنة."
+  },
+  {
+    q: "«رئيس الجمهورية هو رئيس الدولة ورئيس السلطة التنفيذية» — المادة رقم كام؟",
+    options: ["101","139","163","184"],
+    correct: 1,
+    expl: "المادة 139 بتنص على إن رئيس الجمهورية هو رئيس الدولة ورئيس السلطة التنفيذية."
+  },
+  {
+    q: "السلطة القضائية وفق المادة 184:",
+    options: ["بتضع القوانين","بتنفذ القوانين","مستقلة وبتتولاها المحاكم","بتضع الموازنة العامة"],
+    correct: 2,
+    expl: "المادة 184: السلطة القضائية مستقلة، بتتولاها المحاكم على اختلاف أنواعها ودرجاتها."
+  },
+  {
+    q: "إيه اللي مش من مقومات نشأة الدولة المصرية؟",
+    options: ["الموقع الجغرافي","الموارد الطبيعية","التجانس البشري","الانعزال عن العالم"],
+    correct: 3,
+    expl: "الانعزال عن العالم مش من المقومات، بالعكس؛ الانفتاح والموقع المتميز من المقومات."
+  },
+  {
+    q: "جمال حمدان قال «مصر دولة نهر وموقعها دولة برزخ» — يعني إيه؟",
+    options: ["مصر دولة زراعية بس","مصر بتجمع بين الاستقرار الزراعي والموقع الاستراتيجي","مصر دولة تجارية بس","مصر دولة عسكرية بس"],
+    correct: 1,
+    expl: "النيل خلاها دولة زراعية مستقرة، والموقع خلاها جسر (برزخ) بين القارات."
+  },
+  {
+    q: "المصري القديم تحول من «جامع ثمار» لـ«مزارع مستقر» بفضل:",
+    options: ["الجيش","نهر النيل","الحكومة المركزية","التجانس البشري"],
+    correct: 1,
+    expl: "نهر النيل هو العامل الأساسي لنشأة الدولة المصرية وحضارتها، وبه تحول المصري لمزارع مستقر."
+  },
+  {
+    q: "مين الملك اللي وحّد القطرين وأسس الحكومة المركزية؟",
+    options: ["مينا (نعرمر)","سقنن رع","أحمس","كامس"],
+    correct: 0,
+    expl: "الملك مينا (نعرمر) وحّد القطرين وأسس الحكومة المركزية القوية، وهو الأساس الحقيقي لظهور الدولة المصرية."
+  },
+  {
+    q: "عقيدة الجيش المصري بتقوم على:",
+    options: ["التوسع والفتوحات","البناء والحماية وعدم الاعتداء","السيطرة على الجيران","جمع الغنائم"],
+    correct: 1,
+    expl: "الجيش المصري يبني ويحمي ويحافظ على الأرض ولا يعتدي."
+  },
+  {
+    q: "إيه اللي مش من عوامل نجاح الهكسوس في السيطرة على مصر؟",
+    options: ["ضعف السلطة المركزية","تفوقهم العسكري","اختيارهم الدلتا","دعم الشعب المصري ليهم"],
+    correct: 3,
+    expl: "الشعب المصري ما دعمش الهكسوس، بالعكس قاومهم. العوامل الحقيقية: ضعف مركزي، عجز عن الحماية، تفوق عسكري، اختيار الدلتا."
+  },
+  {
+    q: "مين الملك اللي بدأ المرحلة الأولى في حرب الهكسوس واتقتل في المعركة؟",
+    options: ["كامس","سقنن رع","أحمس","إياح حتب"],
+    correct: 1,
+    expl: "سقنن رع تولى قيادة طيبة وبدأ المرحلة الأولى، واتقتل في المعركة لكن شرارة المقاومة ما انطفتش."
+  },
+  {
+    q: "مين الملك اللي قطع طرق الإمداد الجاية من كوش لعزل الهكسوس؟",
+    options: ["سقنن رع","كامس","أحمس","مينا"],
+    correct: 1,
+    expl: "كامس اعتمد سياسة عسكرية بتقوم على قطع طرق الإمداد الجاية من مملكة كوش؛ بهدف عزل الهكسوس."
+  },
+  {
+    q: "مين الملك اللي أسس أول إمبراطورية في التاريخ المصري القديم؟",
+    options: ["سقنن رع","كامس","أحمس الأول","رمسيس الثاني"],
+    correct: 2,
+    expl: "أحمس الأول أكمل مسيرة أخوه وأبوه، وحاصر الهكسوس في أواريس، وطاردهم خارج مصر، وأسس أول إمبراطورية."
+  },
+  {
+    q: "دور الملكة إياح حتب كان إيه؟",
+    options: ["قيادة المعارك بنفسها","جمع الجيش وحماية الناس وإعادة الهاربين","إدارة البلاد سياسيًا بس","التفاوض مع الهكسوس"],
+    correct: 1,
+    expl: "إياح حتب جمعت جيشها، وحمت الناس، وأعادت الهاربين، ولمّت شتات المهاجرين، وهدّأت الصعيد."
+  },
+  {
+    q: "مصر سقطت في إيد الفرس سنة كام؟",
+    options: ["332 ق.م","525 ق.م","323 ق.م","1906 م"],
+    correct: 1,
+    expl: "مصر سقطت في إيد الفرس سنة 525 ق.م بعد معركة شرق الدلتا."
+  },
+  {
+    q: "الملك الفارسي اللي قاد احتلال مصر:",
+    options: ["داريوس","قمبيز الثاني","أحشويرش","قورش"],
+    correct: 1,
+    expl: "قمبيز الثاني هو الملك الفارسي اللي قاد احتلال مصر سنة 525 ق.م."
+  },
+  {
+    q: "الإسكندر الأكبر دخل مصر سنة كام؟",
+    options: ["525 ق.م","323 ق.م","332 ق.م","30 ق.م"],
+    correct: 2,
+    expl: "الإسكندر الأكبر دخل مصر سنة 332 ق.م."
+  },
+  {
+    q: "ليه الإسكندر ما لاقاش مقاومة تذكر لما دخل مصر؟",
+    options: ["عشان كان قوي عسكريًا بس","عشان المصريين شافوه محرر من الفرس","عشان احترم العادات بس","عشان الجيش المصري كان ضعيف"],
+    correct: 1,
+    expl: "المصريين شافوا في الإسكندر فرصة للتخلص من الحكم الفارسي اللي عانوا منه."
+  },
+  {
+    q: "بعد موت الإسكندر، مين سيطر على مصر؟",
+    options: ["سلوقس","كاسندر","بطلميوس بن لاجوس","ليسيماكوس"],
+    correct: 2,
+    expl: "بطلميوس بن لاجوس فرض سيطرته على مصر وعملها قاعدة لحكمه، وأسس دولة البطالمة."
+  },
+  {
+    q: "معركة أكتيوم البحرية أدت لإيه؟",
+    options: ["تأسيس دولة البطالمة","سقوط مصر في إيد الرومان","طرد الهكسوس","طرد الفرس"],
+    correct: 1,
+    expl: "بعد معركة أكتيوم البحرية وهزيمة كليوباترا السابعة، أكتافيوس سيطر على مصر وبقت ولاية رومانية."
+  },
+  {
+    q: "«عصر الشهداء» في مصر بيشير لإيه؟",
+    options: ["عصر الهكسوس","عصر الاضطهاد الروماني للمسيحيين","عصر الفرس","عصر البطالمة"],
+    correct: 1,
+    expl: "اضطهاد الرومان للمسيحيين وصل لأقصى درجة في عهد دقلديانوس، لحد ما عُرف العصر ده باسم «عصر الشهداء»."
+  },
+  {
+    q: "ليه الرومان منعوا دخول أعضاء مجلس الشيوخ لمصر إلا بإذن؟",
+    options: ["عشان مصر بعيدة جغرافيًا","عشان أهمية مصر الاستراتيجية والاقتصادية","عشان المصريين رفضوا","عشان المناخ كان صعب"],
+    correct: 1,
+    expl: "لمصر من أهمية استراتيجية واقتصادية كبرى للإمبراطورية الرومانية."
+  }
+];
+
+let currentQ = 0;
+let answers = new Array(questions.length).fill(null);
+let timeLeft = 25 * 60;
+let timerInterval = null;
+let examStarted = false;
+
+function startExam(){
+  document.getElementById('examIntro').style.display = 'none';
+  document.getElementById('examBody').style.display = 'block';
+  examStarted = true;
+  buildQNav();
+  renderQuestion();
+  startTimer();
+  window.scrollTo({top: document.getElementById('exam').offsetTop - 60, behavior:'smooth'});
+}
+
+function buildQNav(){
+  const nav = document.getElementById('qNav');
+  nav.innerHTML = '';
+  questions.forEach((_,i)=>{
+    const b = document.createElement('button');
+    b.textContent = i+1;
+    b.onclick = ()=>{ currentQ = i; renderQuestion(); };
+    nav.appendChild(b);
+  });
+}
+
+function updateQNav(){
+  const nav = document.getElementById('qNav').children;
+  for(let i=0;i<nav.length;i++){
+    nav[i].classList.remove('current','answered');
+    if(answers[i] !== null) nav[i].classList.add('answered');
+    if(i === currentQ) nav[i].classList.add('current');
+  }
+}
+
+function renderQuestion(){
+  updateQNav();
+  const q = questions[currentQ];
+  const area = document.getElementById('questionArea');
+  area.innerHTML = `
+    <div class="question-card">
+      <div class="q-number">السؤال ${currentQ+1} من ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="options">
+        ${q.options.map((opt,i)=>{
+          const selected = answers[currentQ] === i ? 'selected' : '';
+          return `<div class="option ${selected}" onclick="selectOption(${i})">
+            <span class="option-key">${['أ','ب','ج','د'][i]}</span>
+            <span>${opt}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('prevBtn').disabled = currentQ === 0;
+  const nextBtn = document.getElementById('nextBtn');
+  const submitBtn = document.getElementById('submitBtn');
+  if(currentQ === questions.length - 1){
+    nextBtn.style.display = 'none';
+    submitBtn.style.display = 'inline-flex';
+  } else {
+    nextBtn.style.display = 'inline-flex';
+    submitBtn.style.display = 'none';
+  }
+  updateProgress();
+}
+
+function selectOption(i){
+  answers[currentQ] = i;
+  renderQuestion();
+}
+
+function nextQ(){
+  if(currentQ < questions.length - 1){
+    currentQ++;
+    renderQuestion();
+  }
+}
+
+function prevQ(){
+  if(currentQ > 0){
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+function updateProgress(){
+  const answered = answers.filter(a=>a!==null).length;
+  document.getElementById('answeredCount').textContent = answered;
+  document.getElementById('progressBar').style.width = (answered/questions.length*100) + '%';
+}
+
+function startTimer(){
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    const m = Math.floor(timeLeft/60);
+    const s = timeLeft%60;
+    document.getElementById('timerText').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(timeLeft <= 60) document.getElementById('timer').classList.add('warning');
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      submitExam(true);
+    }
+  },1000);
+}
+
+function submitExam(auto=false){
+  if(!auto){
+    const unanswered = answers.filter(a=>a===null).length;
+    if(unanswered > 0){
+      if(!confirm(`يا نجم، عندك ${unanswered} سؤال لسه ما جاوبتش عليهم. تسلّم برضه؟`)) return;
+    }
+  }
+  clearInterval(timerInterval);
+  examStarted = false;
+  let correct = 0;
+  answers.forEach((a,i)=>{
+    if(a === questions[i].correct) correct++;
+  });
+  const score = Math.round((correct/questions.length)*100);
+  showResult(correct, score);
+}
+
+function showResult(correct, score){
+  document.getElementById('examBody').style.display = 'none';
+  const result = document.getElementById('resultScreen');
+  let grade, gradeClass, comment;
+  if(score >= 85){ grade = 'ممتاز يا وحش 🏆'; gradeClass = 'grade-excellent'; comment = 'إنت كده فاهم التاريخ المصري زي عيلك. برافو عليك!'; }
+  else if(score >= 70){ grade = 'جيد جدًا يا نجم ⭐'; gradeClass = 'grade-good'; comment = 'شغل حلو، بس راجع الحاجات اللي غلطت فيها.'; }
+  else if(score >= 50){ grade = 'مقبول يا صاحبي ✅'; gradeClass = 'grade-pass'; comment = 'إنت في النص. يلا شد حيلك شوية.'; }
+  else { grade = 'محتاج مراجعة يا معلم 📚'; gradeClass = 'grade-fail'; comment = 'متزعلش، ارجع اقرأ الدرس تاني وأنا واثق إنك هتعدي.'; }
+
+  const wrong = questions.length - correct;
+  const timeUsed = 25*60 - timeLeft;
+  const m = Math.floor(timeUsed/60);
+  const s = timeUsed%60;
+
+  result.innerHTML = `
+    <h2 class="amiri" style="font-size:2rem;color:var(--brown)">نتيجتك النهائية يا معلم</h2>
+    <div class="result-score">${score}%</div>
+    <div class="result-grade ${gradeClass}">${grade}</div>
+    <p style="font-size:1.1rem;color:var(--brown-light);margin-bottom:1rem">${comment}</p>
+
+    <div class="result-stats">
+      <div class="result-stat"><div class="n">${correct}</div><div class="l">إجابات صح</div></div>
+      <div class="result-stat"><div class="n">${wrong}</div><div class="l">إجابات غلط</div></div>
+      <div class="result-stat"><div class="n">${questions.length}</div><div class="l">إجمالي الأسئلة</div></div>
+      <div class="result-stat"><div class="n">${m}:${String(s).padStart(2,'0')}</div><div class="l">الوقت المستغرق</div></div>
+    </div>
+
+    <div style="margin:1.5rem 0">
+      <button class="btn btn-primary" onclick="restartExam()">🔄 حاول تاني يا نجم</button>
+    </div>
+
+    <h3 class="amiri" style="font-size:1.5rem;color:var(--brown);margin-top:2rem;text-align:right">📋 راجع إجاباتك واحدة واحدة</h3>
+    <div class="review">
+      ${questions.map((q,i)=>{
+        const userAns = answers[i];
+        const isCorrect = userAns === q.correct;
+        return `
+          <div class="review-item ${isCorrect?'correct':'wrong'}">
+            <div class="rq">${i+1}. ${q.q}</div>
+            <div class="ra ${isCorrect?'correct-ans':'wrong-ans'}">
+              ${isCorrect ? '✅ إجابتك صح: ' : '❌ إجابتك: '}
+              ${userAns !== null ? q.options[userAns] : 'ما جاوبتش'}
+            </div>
+            ${!isCorrect ? `<div class="ra correct-ans">✅ الإجابة الصح: ${q.options[q.correct]}</div>` : ''}
+            <div class="expl">${q.expl}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+  result.classList.add('show');
+  window.scrollTo({top: document.getElementById('exam').offsetTop - 60, behavior:'smooth'});
+}
+
+function restartExam(){
+  currentQ = 0;
+  answers = new Array(questions.length).fill(null);
+  timeLeft = 25*60;
+  document.getElementById('timerText').textContent = '25:00';
+  document.getElementById('timer').classList.remove('warning');
+  document.getElementById('resultScreen').classList.remove('show');
+  document.getElementById('resultScreen').innerHTML = '';
+  document.getElementById('examIntro').style.display = 'block';
+  document.getElementById('examBody').style.display = 'none';
+  window.scrollTo({top: document.getElementById('exam').offsetTop - 60, behavior:'smooth'});
+}
+
+document.querySelector('.nav a').classList.add('active');
+</script>
+
 </body>
 </html>
